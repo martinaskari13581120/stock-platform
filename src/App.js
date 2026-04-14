@@ -1,24 +1,41 @@
-import logo from './logo.svg';
-import './App.css';
+import { useState } from "react";
+import { BrowserRouter, Routes, Route } from "react-router-dom";
+
+import Portfolio from "./pages/Portfolio";
+import Navbar from "./components/Navbar";
+import Landing from "./pages/Landing";
+import Watchlist from "./pages/Watchlist";
+import StockDetails from "./pages/StockDetailsPage";
+import AppProvider from "./context/AppContext";
 
 function App() {
+  const [selectedStock, setSelectedStock] = useState("AAPL");
+
   return (
-    <div className="App">
-      <header className="App-header">
-        <img src={logo} className="App-logo" alt="logo" />
-        <p>
-          Edit <code>src/App.js</code> and save to reload.
-        </p>
-        <a
-          className="App-link"
-          href="https://reactjs.org"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          Learn React
-        </a>
-      </header>
-    </div>
+    <AppProvider>
+      <BrowserRouter>
+        <Navbar />
+
+        <Routes>
+          <Route
+            path="/"
+            element={<Landing onSelectStock={setSelectedStock} />}
+          />
+
+          <Route
+            path="/watchlist"
+            element={<Watchlist onSelectStock={setSelectedStock} />}
+          />
+
+          <Route
+            path="/stock"
+            element={<StockDetails symbol={selectedStock} />}
+          />
+
+          <Route path="/portfolio" element={<Portfolio />} />
+        </Routes>
+      </BrowserRouter>
+    </AppProvider>
   );
 }
 
